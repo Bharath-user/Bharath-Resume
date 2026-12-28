@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Ultra Games</title>
+    <link rel="StyleSheeet",  src="/HTML-CSS-JS(CONNECTIVITY)/RockPaperScissors.html">
+    <style>
+      .TG{
+        text-align: center;
+        height: 160px; 
+        background-color: rgb(235, 178, 187);
+      
+      }
+      @media (max-width: 600px) {
+        .TG{
+          height: 200px;
+        }
+      }
+      .tg{
+        padding-bottom: 10px;
+      }
+      .h{
+         margin-right: 10px; 
+      }
+
+      .RPSG{
+        text-align: center;
+        background-color: rgb(162, 156, 156);
+        height: 300px;  
+      }
+      .click2{
+        margin-left: 10px;
+        margin-right: 10px;
+        padding-left: 20px;
+        padding-right: 20px;
+      }
+      a{
+        text-decoration: none;
+        font-size: 20px;
+        color: rgb(226, 219, 219);
+        cursor: pointer;
+        color: black;
+        background-color: white;
+        margin-left: 15px;
+        padding: 5px;
+      }
+       
+      .User{
+        padding-top: 30px;
+      }
+    </style>
+
+  </head>
+
+  <body>
+    <div class="RPSG">
+      <h1>Rock Paper Scisser With AI</h1>
+      <button onclick="playGame('Rock')", class="click1">Rock</button>
+      <button onclick="playGame('Paper')" class="click2">Paper</button>
+      <button onclick="playGame('Scissor')" class="click3">Scissor</button>
+      <p class = "my">Your Choosen</p>
+      <p class = "computer">Computer Chossen</p>
+      <h2 class = "show">here Score!</h2>
+      <p onclick = "scoreDisplay()" class = "js-score">SCORE</p>
+      <button onclick="playGame('Reset')">Reset Score</button>
+      
+      <a href="c:\Users\nikhi\OneDrive\Documents\Personal Doc\CSS(Cascoding Style Sheets)\HTML-CSS-JS(CONNECTIVITY)\R-P-S.html">DESIGHED R-P-C</a>
+    </div>
+
+    <div class="TG" id="tg">
+      <h1>Heads or Tails</h1>
+      <div>
+        <p class = "comRes"></p>
+        <p class = "res"> loos/Win </p>
+        <button title="choose your Toss" class="h", onclick="GameToss('Head')">Head</button>
+        <button title="choose your toss" class="t" onclick="GameToss('Tails')">TAILS</button>
+      </div>
+    </div>
+
+    <div class = "User">
+      <input class="input" placeholder="Enter your name" onkeydown = "inp(event)">
+      <button onclick="submit(event)">Submit</button>
+      <p class= "resss">Your name is:</p>
+    </div>
+    </div>
+    <script> 
+
+      //User name input:-
+
+      function submit(event) {
+        const text = document.querySelector(".input").value;
+        let result1 = document.querySelector(".resss");
+        console.log(text);
+        result1.innerHTML = `Your Name is: ${text}`;
+        localStorage.getItem('text')
+      }
+
+      function inp(event) {
+        console.log(event.key);
+        if (event.key === 'Enter') {
+          submit(event);
+ 
+        }
+        localStorage.setItem('text', JSON.stringify(text));
+      }
+
+      let myChoise = document.querySelector(".my");
+      let com_p = document.querySelector(".computer");
+      function computerMove() {
+        const rand = Math.random();
+        let result = "";
+        if(rand <= 1/3){
+          result = "Rock";
+          com_p.innerText = "Computer Chossen: Rock";
+        } else if (rand > 1/3 && rand <= 2/3) {
+          result = "Paper";
+          com_p.innerText = "Computer Chossen: Paper";
+        } else if (rand > 2/3 && rand <= 1) {
+          result = "Scissor";
+          com_p.innerText = "Computer Chossen: Scissor";
+           
+        } else{
+          console.log("ERROR");
+        }
+        return result;
+      }
+
+      let score = JSON.parse(localStorage.getItem('score')) || {
+                              win: 0,
+                              loss: 0,
+                              tie: 0,      
+                            }
+      console.log(score);
+      
+      updateScoreElement(); 
+      let showScore = document.querySelector(".show");
+      function playGame(playerMove) {
+        const computerone = computerMove();
+        let result = "";
+
+        if (playerMove === "Rock") {
+          myChoise.innerText = "Your chossen: Rock";
+          if (computerone === "Rock") {
+            result = "Match Tie";
+          }
+          else if (computerone === "Paper") {
+            result = "You loss";
+          }
+          else if (computerone === "Scissor") {
+            result = "You Won";
+          }
+          else{
+            console.log("Error")
+          }
+        }
+        else if (playerMove === "Paper") {
+          myChoise.innerText = "Your chossen: Papper";
+          if (computerone === "Rock") {
+            result = "You Won";
+          }
+          else if (computerone === "Paper") {
+            result = "Match Tie";
+          }
+          else if (computerone === "Scissor") {
+            result = "You loss";
+            
+          }
+          else{
+            console.log("Error.")
+          }
+        }
+        else if (playerMove === "Scissor") {
+          myChoise.innerText = "Your chossen: Scissor";
+          if (computerone === "Rock") {
+            result = "You loss";
+          
+          }
+          else if (computerone === "Paper") {
+            result = "You Won";
+          
+          }
+          else if (computerone === "Scissor") {
+            result = "Match Tie";
+          
+          } else {
+            console.log("Error..");
+          }
+        }
+        if (result === "You Won") {
+          showScore.innerText = "You Won";
+          score.win += 1;
+          
+        }
+        else if (result === "You loss")
+        {
+          showScore.innerText = "Your Loss";
+          score.loss += 1;
+        }
+        else if (result === "Match Tie") {
+          showScore.innerText = "Match Tie";
+          score.tie += 1;
+        }
+        else{
+          console.log("Error...")
+        }
+       
+
+        localStorage.setItem('score', JSON.stringify(score));
+
+        if (playerMove === "Reset") {
+          score.win = 0;
+          score.loss = 0;
+          score.tie = 0;
+          localStorage.removeItem('score');
+        } 
+         
+        alert(`Your chossen ${playerMove}. Computer chossen ${computerone}. ${result}. 
+                Wins = ${score.win} losses = ${score.loss} Ties = ${score.tie}`);
+         
+        updateScoreElement();
+        
+      }
+      
+      function updateScoreElement() {
+        let displayScore = document.querySelector(".js-score")
+        .innerHTML = `Wins = ${score.win} losses = ${score.loss} Ties = ${score.tie}`;
+      }
+    
+      function Toss(event) {
+        const randMath = Math.random();
+        result = "";
+        if (randMath < 0.5) {
+          result = "Head";
+        }
+        else{
+          result = "Tails"
+        }
+        return result;
+      }
+
+      console.log(Toss());
+
+      document.querySelector(".comRes").innerHTML = `Computer Chossen: ${Toss()}`;
+
+      function GameToss(choss) {
+        result = "";
+        if (choss === "Head") {
+          if (Toss() === "Head") {
+            result = "You Won";
+            
+          }
+          else if (Toss() === "Tails") {
+            result = "You Loss";
+          }
+          else{
+            console.log("error");
+          }
+        }
+        else if (choss === "Tails") { 
+
+          if (Toss() === "Head") {
+            result = "You Loss";
+          }
+          else if (choss === "Tails") {
+            result = "You Won";
+          }
+          else{
+            console.log("error..")
+          }
+        }
+
+        document.querySelector(".res").innerHTML = `${result}. The Match`;
+
+        document.querySelector(".comRes").innerHTML = `Computer Chossen: ${Toss()}`;
+      }
+    </script>
+    <script src="/HTML-CSS-JS(CONNECTIVITY)/script.js"></script>
+  </body>
+</html>

@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Hours in the daily Life</title>
+    <link rel ="StyleSheet" src="/HTML-CSS-JS(CONNECTIVITY)/styleSheet.css">
+  <head>
+  <body>
+    <button class="js-fin" onclick="clickll()">complete It</button>
+  <script>
+    function clickll() {
+      const change = document.querySelector('.js-fin');
+      const time = setTimeout(() => {
+        change.innerHTML = 'Finished!';
+      }, 1000);
+      if (change.innerHTML === 'complete It') {       
+        change.innerHTML = 'Loading..';
+      }
+      else if (change.innerHTML === 'Loading..'){
+        change.innerHTML = 'complete It';
+      }
+    }
+
+    function Time(hours){
+      let name = "Bharath";
+      if (hours <= String(12)) {
+        console.log("Good Morning");
+      }
+      else if (hours >= 13 && hours <= 17){
+        console.log("Good AfterNoon");
+      }
+      else{
+        console.log("Good Night");
+      }
+    }
+    Time('dasax');
+
+    
+  </script>
+    <button>Auto Play</button>
+    <script src="/Script/Demo.js"></script>
+  </body>
+</html>
